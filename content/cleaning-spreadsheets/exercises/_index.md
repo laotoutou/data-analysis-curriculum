@@ -13,6 +13,16 @@ Download the below dataset to your machine and upload it into Excel.
 
 {{% resources style="blue" title="Random Data starter set" /%}}
 
+### Optional import check
+
+1. Download the [three-record identifier CSV](https://spreadsheettoapp.ai/examples/csv-identifier-check.csv). Open it in a text editor and read the three values in the `ExternalID` column.
+2. Import the CSV into a separate sheet. Set the `ExternalID` column to Text during import. In Excel, use **Data > From Text/CSV** and [set the column's type in Power Query](https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers). If Excel asks how to handle the inferred type, choose **Replace Current** before loading.
+3. Check that the import has three data rows and shows `001`, `1`, and `010` in that order. Compare the first two IDs before deciding whether any records are duplicates.
+
+{{% expand "Check Your Solution" %}}
+The raw file has three rows and three different identifiers. If the import converts the first column to numbers, it can still have three rows while showing only two distinct IDs: `1` and `10`. Reimport the original CSV with `ExternalID` set to Text before cleaning duplicates.
+{{% /expand %}}
+
 ## Code Along
 
 {{% notice blue Note "rocket" %}}
@@ -54,7 +64,7 @@ Now that we have found the interquartile range we can apply some conditional for
 1. Further Conditional Formatting:
    - You may have noticed that there are two columns labeled "email". They look similar enough but lets apply conditional formatting so that we know they are identical, meaning duplicated or redundant data.
    - Select column C. Click `Format` > `Conditional Formatting` once more and select `Add another rule`. Since we only want to check the data below our column header change the `Apply to range` section to `C2:C604`.
-   - Under `Format rules` select the `Custorm forumla is` and enter `=C2=G2` and click done. You should see that the entire row has been highlighted indicating that the entire column is a duplicate.
+   - Under `Format rules`, select `Custom formula is`, enter `=C2=G2`, and click Done. The rule highlights cells in column C whose values match column G on the same row. Check that all 603 cells in the range are highlighted before treating the column as redundant.
    - Are there any other columns within the dataset that seem unnecessary or not important to have?
 
 ### Inconsistent Data
